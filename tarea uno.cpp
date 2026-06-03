@@ -1,25 +1,28 @@
-//programa que digita un dato y lo repite determinado numero de veces usando ciclo for//
-#include <conio.h>
-#include <stdio.h>
-int main (){
-int i,a, limite;
+#include <iostream>
 
-printf ("cuantas veces desea repetir el numero a escribir?");
-scanf ("%d", &limite);
+int main() {
+    int limite = 0;
+    int dato = 0;
 
-printf ("Teclee un dato\n\n");
-scanf ("%d", &a);
+    std::cout << "Cuantas veces desea repetir el numero a escribir?: ";
+    std::cin >> limite;
 
-if (limite>100)
-printf ("error, el numero de veces por repetir es muy grande");
-else{
+    std::cout << "Teclee un dato: ";
+    std::cin >> dato;
 
-
-for (i=1;i<limite;i++){
-    printf ("\n%d",a);
-
-                         }
+    if (limite > 100) {
+        std::cerr << "Error: El numero de veces a repetir es muy grande (Maximo 100).\n";
+        return 1; // Retorno de error
+    } else {
+        // Corrección del ciclo para que ejecute exactamente el 'limite'
+        for (int i = 0; i < limite; i++) {
+            std::cout << dato << "\n";
+        }
     }
-printf ("\n\noprima cualquier dato para salir");
-getch ();	
+
+    std::cout << "\nPresione Enter para salir...";
+    std::cin.ignore();
+    std::cin.get(); // Alternativa estándar a getch()
+    
+    return 0;
 }
